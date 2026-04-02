@@ -51,3 +51,9 @@ const mockProducts: ProductDTO[] = [
 export async function getAllProducts(): Promise<ProductDTO[]> {
     return mockProducts;
 }
+
+export async function getProductByID(id: string): Promise<ProductDTO | null> {
+    const found = mockProducts.find(p => p.id === id);
+
+    return found ?? null;
+}
