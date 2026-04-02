@@ -1,14 +1,10 @@
-import { Container, Typography } from "@mui/material";
+import { ProductList } from "@/modules/catalog/ui/ProductList";
+import { Layout } from "@/shared/ui/layout";
 
 export default function Home() {
   return (
-    <Container>
-      <Typography variant="h4" gutterBottom>
-        Upskilling React Enterprise
-      </Typography>
-      <Typography>
-        Arquitectura primero, features después.
-      </Typography>
-    </Container>
+    <Layout>
+      <ProductList />
+    </Layout>
   );
 }

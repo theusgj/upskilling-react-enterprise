@@ -7,7 +7,7 @@ const mockProducts: ProductDTO[] = [
         description: 'Laptop de alto rendimiento para desarrollo y diseño.',
         price: 1899.99,
         stock: 10,
-        imageURL: 'https://example.com/images/laptop-pro-14.jpg',
+        imageURL: 'https://picsum.photos/id/189/400/300',
         isActive: true,
     },
     {
@@ -16,7 +16,7 @@ const mockProducts: ProductDTO[] = [
         description: 'Mouse ergonómico con conexión Bluetooth.',
         price: 29.99,
         stock: 50,
-        imageURL: 'https://example.com/images/mouse-wireless.jpg',
+        imageURL: 'https://picsum.photos/id/215/400/300',
         isActive: true,
     },
     {
@@ -25,7 +25,7 @@ const mockProducts: ProductDTO[] = [
         description: 'Teclado mecánico con retroiluminación RGB.',
         price: 89.5,
         stock: 25,
-        imageURL: 'https://example.com/images/keyboard-mechanical.jpg',
+        imageURL: 'https://picsum.photos/id/34/400/300',
         isActive: true,
     },
     {
@@ -34,7 +34,7 @@ const mockProducts: ProductDTO[] = [
         description: 'Monitor 4K UHD ideal para productividad y multimedia.',
         price: 399.99,
         stock: 8,
-        imageURL: 'https://example.com/images/monitor-4k-27.jpg',
+        imageURL: 'https://picsum.photos/id/333/400/300',
         isActive: false,
     },
     {
@@ -43,7 +43,7 @@ const mockProducts: ProductDTO[] = [
         description: 'Audífonos con cancelación activa de ruido.',
         price: 149.0,
         stock: 15,
-        imageURL: 'https://example.com/images/headphones-noise-cancel.jpg',
+        imageURL: 'https://picsum.photos/id/56/400/300',
         isActive: true,
     },
 ];
