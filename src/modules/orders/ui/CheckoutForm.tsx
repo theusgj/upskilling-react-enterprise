@@ -38,8 +38,13 @@ export function CheckoutForm(){
             });
 
             setSuccessOrderId(res.orderId);
-        }catch(e){
-            setError('Unable to place order. Please review your information!');
+        }catch(e: unknown){
+            if(e instanceof Error){
+                setError(e.message);
+            }
+            else{
+                setError('Unable to place order. Please review your information!');
+            }
         }finally{
             setSubmitting(false);
         }
@@ -52,15 +57,19 @@ export function CheckoutForm(){
             <Paper sx={{ p: 4 }}>
                 <Stack spacing={2}>
                     <Typography variant="h5">
-                        Order placed.
+                        Order placed Successfully.
                     </Typography>
                     <Alert severity="success">
-                        Order Created Successfully.<br/>
+                        Your order has been created.<br/>
                         <strong>
                             Order ID: 
                         </strong>
                         {successOrderId}
                     </Alert>
+                    <Typography variant="body2" color="text.secondary">
+                        This is a final state of the checkout flow.<br/>
+                        Additional steps (payment, tracking) will be added later.
+                    </Typography>
                 </Stack>
             </Paper>
         )
@@ -72,11 +81,16 @@ export function CheckoutForm(){
                 <Typography variant="h5">
                     Checkout
                 </Typography>
-                {error}
+
+                {error && (
+                    <Alert severity="error">
+                        { error }
+                    </Alert>
+                )}
 
                 <FormControl fullWidth>
                     <InputLabel>Product</InputLabel>
-                    <Select value={productId} onChange={(e) => setProductId(e.target.value)}>
+                    <Select value={productId} onChange={(e) => setProductId(e.target.value)} disabled={submitting}>
                         {products.map( p => (
                             <MenuItem key={p.id} value={p.id}>
                                 {p.name}
@@ -89,35 +103,44 @@ export function CheckoutForm(){
                     label="Quantity"
                     type="number"
                     value={quantity}
-                    onChange={(e) => setQuantity(Number(e.target.value))}                
+                    onChange={(e) => setQuantity(Number(e.target.value))}
+                    disabled={submitting}
                 />
 
                 <TextField
                     label="Address Line 1"
                     value={shippingAddressLine1}
-                    onChange={(e) => setShippingAddressLine1(e.target.value)}                
+                    onChange={(e) => setShippingAddressLine1(e.target.value)}
+                    disabled={submitting}
                 />
 
                 <TextField
                     label="City"
                     value={city}
-                    onChange={(e) => setCity(e.target.value)}                
+                    onChange={(e) => setCity(e.target.value)}
+                    disabled={submitting}
                 />
 
                 <TextField
                     label="Country"
                     value={country}
-                    onChange={(e) => setCountry(e.target.value)}                
+                    onChange={(e) => setCountry(e.target.value)}
+                    disabled={submitting}
                 />
 
                 <TextField
                     label="PostalCode"
                     value={postalCode}
-                    onChange={(e) => setPostalCode(e.target.value)}                
+                    onChange={(e) => setPostalCode(e.target.value)}
+                    disabled={submitting}
                 />
 
-                <Button variant="contained" onClick={onPlaceOrder} disabled={submitting}>
-                        {submitting ? 'Placing oder ...' : 'Place Order' }
+                <Button 
+                    variant="contained" 
+                    onClick={onPlaceOrder}
+                    disabled={submitting || !productId || !city || shippingAddressLine1.trim().length < 5}
+                >
+                    {submitting ? 'Placing order ...' : 'Place order' }
                 </Button>
             </Stack>
         </Paper>
