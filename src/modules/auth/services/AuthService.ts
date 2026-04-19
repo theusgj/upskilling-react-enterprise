@@ -1,4 +1,4 @@
-import { LoginRequestDTO } from "../domain/LoginRequestTDO";
+import { LoginRequestDTO } from "../domain/LoginRequestDTO";
 import { User } from "../domain/User";
 
 export async function login(dto: LoginRequestDTO): Promise<User>{

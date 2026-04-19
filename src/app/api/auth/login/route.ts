@@ -1,4 +1,4 @@
-import { LoginRequestDTO } from "@/modules/auth/domain/LoginRequestTDO";
+import { LoginRequestDTO } from "@/modules/auth/domain/LoginRequestDTO";
 import { login } from "@/modules/auth/services/AuthService";
 import { cookies } from "next/headers";
 

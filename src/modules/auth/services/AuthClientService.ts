@@ -1,4 +1,4 @@
-import { LoginRequestDTO } from "../domain/LoginRequestTDO";
+import { LoginRequestDTO } from "../domain/LoginRequestDTO";
 import { LoginResponseDTO } from "../domain/LoginResponseDTO";
 import { User } from "../domain/User";
 
